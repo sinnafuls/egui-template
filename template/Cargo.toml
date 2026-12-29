@@ -1,0 +1,17 @@
+[package]
+name = "template"
+description = "A starter app. Copy this folder"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-only"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+egui-kit = { path = ".." }
+rfd = { version = "0.18", default-features = false }
+
+[dev-dependencies]
+egui_kittest = { version = "0.38.1", default-features = false, features = ["eframe"] }

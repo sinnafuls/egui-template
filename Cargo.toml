@@ -1,0 +1,35 @@
+[workspace]
+members = ["template"]
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+undocumented_unsafe_blocks = "deny"
+
+[package]
+name = "egui-kit"
+description = "Design tokens and components for desktop apps with egui"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+license = "GPL-3.0-only"
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+# Without `default_fonts`: the kit brings Hanken Grotesk and uses Windows' fonts
+# for the scripts it lacks.
+eframe = { version = "0.38.1", default-features = false, features = ["accesskit", "clipboard", "glow", "system_fonts"] }
+raw-window-handle = "0.6"
+resvg = { version = "0.51", default-features = false }
+windows-sys = { version = "0.61", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+] }
